@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    command: python -m bot.main
+    volumes:
+      - ./database:/app/database
+    environment:
+      - BOT_TOKEN=8889523415:AAHvxasSWjfKOKUX1aFxSvVFhfKpgHkNsqI
+    restart: always
+
+  admin:
+    build: .
+    command: uvicorn admin.app:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./database:/app/database
+    restart: always
